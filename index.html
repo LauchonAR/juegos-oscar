@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Juegos Oscar — Chipeo y Service PS2 | Zona Oeste, Tucumán</title>
-<meta name="description" content="Chipeo, flasheo, carga de juegos y service de PlayStation 2 en zona oeste de San Miguel de Tucumán. Más de 25 años de experiencia.">
+<title>Juegos Oscar — Flasheo y Service PS2 | Zona Oeste, Tucumán</title>
+<meta name="description" content="Flasheo, carga de juegos y service de PlayStation 2 en zona oeste de San Miguel de Tucumán. Más de 25 años de experiencia.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -265,13 +265,15 @@
   }
   .search-box input::placeholder{color:var(--muted);}
   .pdf-btn{
-    font-family:var(--mono); font-size:13px; font-weight:600;
-    background:var(--surface); border:1px solid var(--blue);
-    color:var(--blue); padding:13px 18px; border-radius:6px;
+    font-family:var(--mono); font-size:13px; font-weight:700;
+    background:linear-gradient(135deg, var(--blue), #2dd4bf);
+    border:1px solid transparent;
+    color:#06121f; padding:13px 18px; border-radius:6px;
     text-decoration:none; display:inline-flex; align-items:center; gap:8px;
     white-space:nowrap;
+    box-shadow:0 4px 14px rgba(79,141,253,0.35);
   }
-  .pdf-btn:hover{ background:rgba(79,141,253,0.1); }
+  .pdf-btn:hover{ filter:brightness(1.08); }
   .catalog-count{
     font-family:var(--mono); font-size:12px; color:var(--muted); margin-bottom:18px;
   }
@@ -304,6 +306,58 @@
   @media (max-width: 480px){
     .game-grid{grid-template-columns:1fr;}
   }
+
+  /* PRECIOS */
+  .price-list{display:flex; flex-direction:column; gap:0;}
+  .price-row{
+    display:flex; justify-content:space-between; align-items:center; gap:16px;
+    padding:18px 0; border-bottom:1px solid var(--line); flex-wrap:wrap;
+  }
+  .price-row:last-child{border-bottom:none;}
+  .price-row .pname{font-size:15.5px; font-weight:600;}
+  .price-row .pnote{color:var(--muted); font-size:13px; margin-top:2px;}
+  .price-row .pval{
+    font-family:var(--mono); font-weight:700; font-size:17px; color:var(--teal);
+    white-space:nowrap;
+  }
+  .price-row .pval.consult{ color:var(--accent); font-size:14px; }
+  .price-disclaimer{
+    margin-top:18px; color:var(--muted); font-size:12.5px; font-family:var(--mono);
+  }
+
+  /* RANDOM GAME PICKER */
+  .picker-box{
+    background:var(--surface); border:1px solid var(--line); border-radius:10px;
+    padding:30px; text-align:center; position:relative; overflow:hidden;
+  }
+  .picker-box::before{
+    content:""; position:absolute; inset:0;
+    background:radial-gradient(circle at 30% 0%, rgba(232,163,61,0.10), transparent 60%);
+    pointer-events:none;
+  }
+  .picker-btn{
+    font-family:var(--mono); font-weight:700; font-size:15px;
+    background:linear-gradient(135deg, var(--accent), var(--pink));
+    color:#1a1206; border:none; padding:15px 28px; border-radius:6px;
+    cursor:pointer; display:inline-flex; align-items:center; gap:10px;
+    position:relative; z-index:1;
+  }
+  .picker-btn:active{ transform:scale(0.98); }
+  .picker-result{
+    margin-top:24px; text-align:left; position:relative; z-index:1;
+    display:none;
+  }
+  .picker-result.show{ display:block; animation:appear 0.3s forwards; }
+  .picker-result .pr-title{
+    font-family:var(--mono); font-size:20px; font-weight:800; color:var(--text); margin-bottom:10px;
+  }
+  .picker-result .pr-tags{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;}
+  .picker-tag{
+    font-family:var(--mono); font-size:11px; padding:5px 10px; border-radius:4px;
+    background:rgba(79,141,253,0.12); color:var(--blue); border:1px solid rgba(79,141,253,0.25);
+  }
+  .picker-tag.players{ background:rgba(45,212,191,0.12); color:var(--teal); border-color:rgba(45,212,191,0.25); }
+  .picker-result .pr-desc{ color:var(--muted); font-size:14px; line-height:1.6; }
 
   /* CONTACT */
   .contact-box{
@@ -372,7 +426,7 @@
 <header>
   <div class="nav">
     <div class="brand"><span class="brand-dot"></span>JUEGOS<span>_</span>OSCAR</div>
-    <a class="nav-cta" href="https://wa.me/5493812206147?text=Hola%20Oscar%2C%20quiero%20consultar%20por%20el%20chipeo%20de%20mi%20PS2" target="_blank" rel="noopener">WHATSAPP →</a>
+    <a class="nav-cta" href="https://wa.me/5493812206147?text=Hola%20Oscar%2C%20quiero%20consultar%20por%20el%20flasheo%20de%20mi%20PS2" target="_blank" rel="noopener">WHATSAPP →</a>
   </div></header>
 
 <section class="hero">
@@ -425,7 +479,7 @@
     <h1>Tu <span class="hl">PS2</span> vuelve a arrancar como nueva<span class="blink">_</span></h1>
     <p class="lede">Flasheo, carga de juegos, venta de accesorios y service de PlayStation 2. Atención personalizada en zona oeste de San Miguel de Tucumán.</p>
     <div class="hero-ctas">
-      <a class="btn btn-primary" href="https://wa.me/5493812206147?text=Hola%20Oscar%2C%20quiero%20consultar%20por%20el%20chipeo%20de%20mi%20PS2" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+      <a class="btn btn-primary" href="https://wa.me/5493812206147?text=Hola%20Oscar%2C%20quiero%20consultar%20por%20el%20flasheo%20de%20mi%20PS2" target="_blank" rel="noopener">Escribir por WhatsApp</a>
       <a class="btn btn-ghost" href="#servicios">Ver servicios</a>
       <a class="btn btn-ghost" href="#catalogo">Ver catálogo de juegos</a>
     </div>
@@ -438,16 +492,16 @@
     <div class="section-title">Todo lo que tu consola necesita</div>
     <div class="grid">
       <div class="card" style="--card-color:#e8a33d;">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/><rect x="6" y="6" width="12" height="12" rx="2"/></svg></div>
-        <div class="code">CHIP-01</div>
-        <h3>Chipeo de consola</h3>
-        <p>Modificación para jugar juegos desde disco duro o USB, sin restricciones de región.</p>
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 3 7v6c0 5 4 8.5 9 9 5-.5 9-4 9-9V7l-9-5Z"/><path d="m9.5 12 2 2 4-4"/></svg></div>
+        <div class="code">CHECK-01</div>
+        <h3>Diagnóstico de consola</h3>
+        <p>Reviso tu PS2 antes de cualquier trabajo para confirmar qué necesita realmente.</p>
       </div>
       <div class="card" style="--card-color:#4f8dfd;">
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h8l-1 8 10-12h-8l1-8Z"/></svg></div>
         <div class="code">FLASH-02</div>
-        <h3>Flasheo</h3>
-        <p>Actualización y reescritura del flasheo USB para mejorar compatibilidad y estabilidad del sistema.</p>
+        <h3>Flasheo — desde $15.000</h3>
+        <p>Cualquier modelo de PS2, tenga o no chip, ya se puede flashear para jugar desde USB sin pasar por chipeo aparte.</p>
       </div>
       <div class="card" style="--card-color:#2dd4bf;">
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 2v4M16 2v4M8 12h8M8 16h5"/></svg></div>
@@ -493,6 +547,21 @@
     </div>
     <div class="catalog-count" id="catalogCount"></div>
     <div class="game-grid" id="gameGrid"></div>
+
+    <div class="picker-box" style="margin-top:28px;">
+      <button class="picker-btn" onclick="recommendGame()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px;"><path d="M16 3h5v5M21 3l-7 7M8 21H3v-5M3 21l7-7M16 21h5v-5M21 21l-7-7M8 3H3v5M3 3l7 7"/></svg>
+        ¿No sabés qué jugar? Recomendame uno
+      </button>
+      <div class="picker-result" id="pickerResult">
+        <div class="pr-title" id="prTitle"></div>
+        <div class="pr-tags">
+          <span class="picker-tag" id="prGenre"></span>
+          <span class="picker-tag players" id="prPlayers"></span>
+        </div>
+        <div class="pr-desc" id="prDesc"></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -547,9 +616,39 @@
   </div>
 </section>
 
+<section>
+  <div class="wrap">
+    <h2><span class="num">05</span>PRECIOS</h2>
+    <div class="section-title">Precios orientativos</div>
+    <div class="price-list">
+      <div class="price-row">
+        <div><div class="pname">Flasheo (cualquier modelo)</div><div class="pnote">Con o sin chip, para jugar desde USB</div></div>
+        <div class="pval">Desde $15.000</div>
+      </div>
+      <div class="price-row">
+        <div><div class="pname">Carga de juegos</div><div class="pnote">Consultá promos por cantidad</div></div>
+        <div class="pval">2 juegos x $5.000</div>
+      </div>
+      <div class="price-row">
+        <div><div class="pname">Limpieza externa completa</div></div>
+        <div class="pval">$8.000</div>
+      </div>
+      <div class="price-row">
+        <div><div class="pname">Accesorios</div><div class="pnote">Joysticks, memory cards, cables</div></div>
+        <div class="pval consult">A consultar</div>
+      </div>
+      <div class="price-row">
+        <div><div class="pname">Service general / diagnóstico</div><div class="pnote">Depende de la falla</div></div>
+        <div class="pval consult">A consultar</div>
+      </div>
+    </div>
+    <p class="price-disclaimer">// Precios orientativos, pueden variar según el estado de la consola. Confirmamos todo por WhatsApp antes de empezar.</p>
+  </div>
+</section>
+
 <section id="contacto" style="border-bottom:none;">
   <div class="wrap">
-    <h2><span class="num">05</span>CONTACTO</h2>
+    <h2><span class="num">06</span>CONTACTO</h2>
     <div class="section-title">Coordinemos tu consola</div>
     <div class="contact-box">
       <div class="contact-row">
@@ -564,7 +663,7 @@
         <span class="k">WhatsApp</span>
         <span class="v">+54 9 381 220-6147</span>
       </div>
-      <a class="big-cta" href="https://wa.me/5493812206147?text=Hola%20Oscar%2C%20quiero%20consultar%20por%20el%20chipeo%20de%20mi%20PS2" target="_blank" rel="noopener">ESCRIBIR AHORA POR WHATSAPP →</a>
+      <a class="big-cta" href="https://wa.me/5493812206147?text=Hola%20Oscar%2C%20quiero%20consultar%20por%20el%20flasheo%20de%20mi%20PS2" target="_blank" rel="noopener">ESCRIBIR AHORA POR WHATSAPP →</a>
     </div>
   </div>
 </section>
@@ -575,7 +674,7 @@
   </div>
 </footer>
 
-<a class="float-wa" href="https://wa.me/5493812206147?text=Hola%20Oscar%2C%20quiero%20consultar%20por%20el%20chipeo%20de%20mi%20PS2" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+<a class="float-wa" href="https://wa.me/5493812206147?text=Hola%20Oscar%2C%20quiero%20consultar%20por%20el%20flasheo%20de%20mi%20PS2" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.72.45 3.4 1.3 4.88L2 22l5.32-1.39a9.9 9.9 0 0 0 4.72 1.2h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.1h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.17 8.17 0 0 1-1.26-4.37c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.55-3.7 8.22-8.25 8.22zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.17.24-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.04-.38-1.99-1.22-.74-.66-1.23-1.47-1.38-1.72-.14-.24-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.42-.14-.01-.31-.01-.48-.01-.17 0-.43.06-.66.31-.23.24-.86.84-.86 2.05 0 1.21.88 2.38 1 2.54.12.17 1.74 2.66 4.22 3.73.59.25 1.05.4 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.16-.48-.28z"/></svg>
 </a>
 
@@ -685,6 +784,323 @@ function filterGames(){
     ? 'Mostrando <b>' + totalGames + '</b> juegos disponibles'
     : 'Encontrados <b>' + filtered.length + '</b> de ' + totalGames + ' juegos';
   renderGames(filtered);
+}
+
+const GAME_META = {
+"World Rally Championship 4":["Carreras","1-2 jugadores","Rally oficial con autos y pilotos reales del WRC."],
+"Van Helsing":["Acción/Aventura","1 jugador","Acción en tercera persona basada en el cazador de monstruos."],
+"Urban Chaos Riot Response":["Acción","1 jugador","Disparos en primera persona como policía de unidad especial."],
+"Transformers The Game":["Acción","1 jugador","Combates de robots transformables basado en la película."],
+"Top Spin Tennis":["Deportes","1-4 jugadores","Simulador de tenis con jugadores y torneos."],
+"Tony Hawk's Underground":["Deportes/Skate","1-2 jugadores","Skate con trucos, historia y mundo abierto."],
+"Tom Clancy's Splinter Cell Double Agent":["Sigilo/Acción","1 jugador","Espionaje táctico infiltrándote en organizaciones criminales."],
+"The Incredible Hulk":["Acción","1 jugador","Destrucción y combate controlando a Hulk en mundo abierto."],
+"Scooby-Doo! and the Spooky Swamp":["Aventura infantil","1-2 jugadores","Resolvé misterios junto a Scooby y la pandilla."],
+"Pro Evolution Soccer Management":["Deportes/Gestión","1 jugador","Manejá un club de fútbol como director técnico."],
+"Pitfall The Lost Expedition":["Aventura/Plataformas","1 jugador","Exploración de selvas y templos perdidos."],
+"Need for Speed ProStreet":["Carreras","1-2 jugadores","Picadas callejeras y carreras de tuneo."],
+"Midnight Club 3 DUB Edition":["Carreras","1-2 jugadores","Carreras urbanas con personalización extrema de autos."],
+"Mat Hoffman's Pro BMX 2":["Deportes/BMX","1-2 jugadores","Trucos y acrobacias en bicicleta BMX."],
+"GTA Free Fire":["Acción/Mundo abierto","1 jugador","Mod de GTA con temática battle royale."],
+"GTA Argentina":["Acción/Mundo abierto","1 jugador","Mod de GTA ambientado en ciudades argentinas."],
+"Freestyle Metal X":["Deportes/Motos","1-2 jugadores","Acrobacias extremas en motocross."],
+"PES 2026 Infinity":["Deportes/Fútbol","1-4 jugadores","Simulador de fútbol actualizado con planteles recientes."],
+"GTA Argentina 140 200":["Acción/Mundo abierto","1 jugador","Mod de GTA con mapa y autos argentinos."],
+"Xito Patch 2026":["Deportes/Fútbol","1-4 jugadores","Parche de fútbol actualizado para PES."],
+"Emulador Neostation":["Compilado/Emulador","1-2 jugadores","Emulador con catálogo de clásicos arcade Neo Geo."],
+"DBZBT3 Final Con Mods":["Lucha","1-2 jugadores","Dragon Ball Z Budokai Tenkaichi 3 con modificaciones."],
+"God Of PES 2011":["Deportes/Fútbol","1-4 jugadores","Versión modificada de PES 2011."],
+"Dark Cloud 2":["RPG/Aventura","1 jugador","RPG de construcción de mundos y mazmorras."],
+"Yu Gi Oh GX The Beginning Of Destiny":["Cartas/Estrategia","1-2 jugadores","Duelos de cartas siguiendo la serie GX."],
+"Yakuza":["Acción/Aventura","1 jugador","Drama criminal en las calles de Japón."],
+"X Men 2 Wolverines Revenge":["Acción","1 jugador","Acción controlando a Lobezno y mutantes X-Men."],
+"WWE Smackdown Vs Raw 2011":["Lucha libre","1-4 jugadores","Simulador de lucha libre con roster de WWE."],
+"WWE Smackdown Vs Raw 2009":["Lucha libre","1-4 jugadores","Simulador de lucha libre con modo historia."],
+"Worms 4 Mayhem":["Estrategia","1-4 jugadores","Batallas de gusanos por turnos con armas locas."],
+"Wonder Boy Collection":["Plataformas","1 jugador","Recopilación de clásicos de Wonder Boy."],
+"Winning Eleven 12 Plus":["Deportes/Fútbol","1-4 jugadores","Simulador de fútbol clásico de Konami."],
+"Winning Eleven 7 Liga Argentina":["Deportes/Fútbol","1-4 jugadores","Fútbol con plantillas de la liga argentina."],
+"We 11 Season 2006 2007":["Deportes/Fútbol","1-4 jugadores","Simulador de fútbol temporada 2006/2007."],
+"Virtua Tennis":["Deportes","1-4 jugadores","Tenis arcade rápido y divertido."],
+"V Rally 3":["Carreras","1-2 jugadores","Rally con física exigente y circuitos variados."],
+"Urban Reign":["Acción/Pelea","1-2 jugadores","Peleas callejeras estilo beat'em up."],
+"Up (Disney)":["Aventura infantil","1 jugador","Aventura basada en la película animada Up."],
+"Ultimate Spider Man":["Acción/Mundo abierto","1 jugador","Spider-Man y Veneno en Nueva York en historia original."],
+"Ultimate Mortal Kombat Deception":["Lucha","1-2 jugadores","Lucha sangrienta con fatalities clásicas."],
+"Twisted Metal Head On Extra Twisted":["Acción/Vehículos","1-2 jugadores","Combates de autos armados estilo arena."],
+"Toy Story 3":["Aventura infantil","1-2 jugadores","Aventura con los personajes de Toy Story."],
+"Total Overdose":["Acción","1 jugador","Tiroteos estilo western mexicano con acrobacias."],
+"Tomb Raider El Ángel De La Oscuridad":["Aventura/Acción","1 jugador","Lara Croft explora misterios oscuros y templos."],
+"Toca Race Driver 3":["Carreras","1-2 jugadores","Simulador de automovilismo con varias categorías."],
+"TMNT":["Acción/Plataformas","1-2 jugadores","Acción con las Tortugas Ninja."],
+"Timesplitters Futuro Perfecto":["Disparos","1-4 jugadores","Shooter con viajes en el tiempo y humor."],
+"The Warriors":["Acción/Pelea","1 jugador","Pandillas callejeras en Nueva York, basado en la película."],
+"The Suffering":["Terror/Acción","1 jugador","Sobrevivís en una prisión llena de horrores."],
+"The Simpsons Hit & Run (Latino)":["Acción/Carreras","1-2 jugadores","Aventura con los Simpson en Springfield."],
+"The Punisher":["Acción","1 jugador","Acción violenta como el justiciero Punisher."],
+"The King Of Fighters XI (Jpn)":["Lucha","1-2 jugadores","Lucha 2D por equipos, versión japonesa."],
+"The King Of Fighters Orochi Collection":["Lucha","1-2 jugadores","Recopilación de entregas clásicas de la saga Orochi."],
+"The King Of Fighters Neowave":["Lucha","1-2 jugadores","Lucha 2D por equipos de SNK."],
+"The King Of Fighters 2003 (Europe)":["Lucha","1-2 jugadores","Lucha 2D con sistema de equipos rotativo."],
+"The King Of Fighters 2002 Unlimited Match":["Lucha","1-2 jugadores","Versión ampliada con todo el roster clásico."],
+"Tenchu La Ira Del Cielo":["Sigilo/Acción","1 jugador","Ninjas sigilosos en el Japón feudal."],
+"Tenchu Fatal Shadows":["Sigilo/Acción","1-2 jugadores","Misiones ninja con asesinatos sigilosos."],
+"Tekken Tag Tournament":["Lucha","1-2 jugadores","Lucha 3D con combos por parejas."],
+"Tekken 5":["Lucha","1-2 jugadores","Lucha 3D, uno de los más populares de la saga."],
+"Tekken 4":["Lucha","1-2 jugadores","Lucha 3D con escenarios interactivos."],
+"Taito Legends":["Compilado","1-2 jugadores","Recopilación de clásicos arcade de Taito."],
+"Taito Legends 2":["Compilado","1-2 jugadores","Segunda recopilación de arcades de Taito."],
+"Syphon Filter Logan's Shadow":["Acción/Sigilo","1 jugador","Espionaje y disparos tácticos en tercera persona."],
+"Syphon Filter Dark Mirror":["Acción/Sigilo","1 jugador","Misiones de espionaje con Gabe Logan."],
+"Super Monkey Ball Adventure":["Plataformas","1-4 jugadores","Aventura con los monos dentro de esferas."],
+"Super Mario World":["Plataformas","1-2 jugadores","Clásico de plataformas con Mario y Yoshi."],
+"Super Mario 64":["Plataformas","1 jugador","Plataformas 3D clásico de Mario."],
+"Street Fighter III 3rd Strike":["Lucha","1-2 jugadores","Lucha 2D técnica, referente en torneos."],
+"Street Fighter Anniversary Collection":["Lucha","1-2 jugadores","Recopilación de clásicos de Street Fighter."],
+"Street Fighter Alpha Anthology":["Lucha","1-2 jugadores","Recopilación de la saga Alpha."],
+"Star Wars Battlefront":["Disparos","1-2 jugadores","Batallas masivas en escenarios de Star Wars."],
+"Star Wars Battlefront II":["Disparos","1-2 jugadores","Secuela con más mapas y modo historia Jedi."],
+"Spy Vs Spy":["Acción/Estrategia","1-4 jugadores","Trampas y sabotajes entre espías rivales."],
+"Splinter Cell Double Agent":["Sigilo/Acción","1 jugador","Infiltración táctica jugando como doble agente."],
+"Spider Man Web Of Shadows":["Acción/Mundo abierto","1 jugador","Spider-Man en Nueva York invadida por simbiontes."],
+"Spider Man Friend Or Foe":["Acción/Plataformas","1-2 jugadores","Spider-Man enfrenta versiones oscuras de villanos."],
+"Spider Man 3":["Acción/Mundo abierto","1 jugador","Aventura basada en la película Spider-Man 3."],
+"Spider Man 2":["Acción/Mundo abierto","1 jugador","Spider-Man se mueve libremente por Nueva York."],
+"Spawn Armageddon":["Acción","1-2 jugadores","Combate sobrenatural con el antihéroe Spawn."],
+"Spartan Total Warrior":["Acción","1 jugador","Combates masivos como guerrero espartano."],
+"Sonic Unleashed":["Plataformas","1 jugador","Sonic veloz de día, bestia poderosa de noche."],
+"Sonic Riders":["Carreras","1-4 jugadores","Carreras con tablas extreme gear y personajes Sonic."],
+"Sonic Heroes":["Plataformas","1-2 jugadores","Equipos de 3 personajes corriendo por niveles veloces."],
+"Sonic Gems Collection":["Compilado","1-2 jugadores","Recopilación de juegos clásicos de Sonic."],
+"Socom 3 US Navy Seals":["Disparos tácticos","1-4 jugadores","Operaciones militares tácticas en equipo."],
+"Sniper Elite":["Disparos tácticos","1 jugador","Francotirador en escenarios de la Segunda Guerra."],
+"SNES (Español)":["Compilado/Emulador","1-2 jugadores","Emulador con catálogo de juegos clásicos de SNES."],
+"Silent Hill 3 (Español Latino)":["Terror","1 jugador","Terror psicológico en la ciudad de Silent Hill."],
+"Silent Hill 2":["Terror","1 jugador","Clásico de terror psicológico y atmósfera densa."],
+"Shrek Super Party":["Fiesta","1-4 jugadores","Minijuegos de fiesta con personajes de Shrek."],
+"Shadow The Hedgehog":["Plataformas/Acción","1 jugador","Sonic oscuro con armas y múltiples finales."],
+"Shadow Of The Colossus":["Aventura/Acción","1 jugador","Derrotá colosos gigantes en un mundo solitario."],
+"Sega Soccer Slam":["Deportes/Arcade","1-4 jugadores","Fútbol arcade exagerado con power-ups."],
+"Sega Genesis Collection":["Compilado","1-2 jugadores","Recopilación de clásicos de Sega Genesis."],
+"Sega Classics Collection":["Compilado","1-2 jugadores","Recopilación de clásicos arcade de Sega."],
+"Scarface The World Is Yours":["Acción/Mundo abierto","1 jugador","Continuación de la película Scarface en mundo abierto."],
+"Samurai Jack The Shadow Of Aku":["Acción/Plataformas","1 jugador","Aventura basada en la serie animada Samurai Jack."],
+"Saint Seiya The Hades":["Lucha/Aventura","1-2 jugadores","Combates basados en los Caballeros del Zodíaco."],
+"Rumble Roses":["Lucha","1-2 jugadores","Lucha libre femenina con estilo arcade."],
+"Rugby 08":["Deportes","1-2 jugadores","Simulador de rugby con equipos y torneos."],
+"Rocky":["Deportes/Boxeo","1-2 jugadores","Boxeo basado en la saga de películas Rocky."],
+"Rocky Legends":["Deportes/Boxeo","1-2 jugadores","Boxeo con peleas legendarias de la saga."],
+"Resident Evil 4":["Terror/Acción","1 jugador","Sobrevivís a una infestación en un pueblo español."],
+"Resident Evil 4 (Español Latino)":["Terror/Acción","1 jugador","Versión doblada del clásico de terror y acción."],
+"Red Dead Revolver":["Acción/Western","1 jugador","Tiroteos al estilo western, precursor de Red Dead."],
+"Rayman Raving Rabbids":["Fiesta/Minijuegos","1-4 jugadores","Minijuegos disparatados con los conejos Rabbids."],
+"Ratatouille":["Aventura infantil","1 jugador","Aventura de cocina basada en la película Pixar."],
+"PWE Liga Ascenso Argentino 2023":["Deportes/Fútbol","1-4 jugadores","Parche de fútbol con la liga de ascenso argentina."],
+"Pro Evolution Soccer 2018":["Deportes/Fútbol","1-4 jugadores","Simulador de fútbol con plantillas 2018."],
+"Pro Evolution Soccer 2013":["Deportes/Fútbol","1-4 jugadores","Simulador de fútbol con plantillas 2013."],
+"Pro Evolution Soccer 2010":["Deportes/Fútbol","1-4 jugadores","Simulador de fútbol con plantillas 2010."],
+"Pro Evolution Soccer 5 Legends 2":["Deportes/Fútbol","1-4 jugadores","Versión modificada con jugadores legendarios."],
+"Pro Beach Soccer":["Deportes","1-4 jugadores","Fútbol playero arcade."],
+"Prince Of Persia The Sands Of Time":["Aventura/Plataformas","1 jugador","Controlás el tiempo para resolver acertijos y combatir."],
+"Predator Concrete Jungle":["Acción","1 jugador","Cacería brutal controlando al Depredador."],
+"Plants Vs Zombies":["Estrategia/Torres","1 jugador","Defendé tu casa de zombis con plantas."],
+"Pinball The Williams Collection":["Pinball","1 jugador","Recopilación de mesas de pinball clásicas."],
+"PES Galaxy 23":["Deportes/Fútbol","1-4 jugadores","Parche de fútbol actualizado con plantillas 2023."],
+"PES Blezz Patch 2025":["Deportes/Fútbol","1-4 jugadores","Parche de fútbol actualizado a la temporada 2025."],
+"PES Argentino Junio 2021":["Deportes/Fútbol","1-4 jugadores","Parche con plantillas y ligas argentinas 2021."],
+"PES 2024":["Deportes/Fútbol","1-4 jugadores","Simulador de fútbol con plantillas actualizadas a 2024."],
+"PES 2024 Copa De La Liga":["Deportes/Fútbol","1-4 jugadores","Versión con torneo de Copa de la Liga Argentina."],
+"PES 2018 Liga Argentina":["Deportes/Fútbol","1-4 jugadores","Fútbol con plantillas de la liga argentina 2018."],
+"PES 2015 Ultimate Team":["Deportes/Fútbol","1-4 jugadores","Fútbol con modo de armado de equipo ideal."],
+"PES 2013 Sst4ever":["Deportes/Fútbol","1-4 jugadores","Parche de fútbol basado en PES 2013."],
+"PES 6 Clausura 2008 Argentino":["Deportes/Fútbol","1-4 jugadores","Parche con torneo Clausura 2008 argentino."],
+"PES 6 2023":["Deportes/Fútbol","1-4 jugadores","Parche actualizado del clásico PES 6."],
+"Persona 3 FES":["RPG","1 jugador","RPG con vida escolar de día y combates de noche."],
+"Pac Man World Rally":["Carreras","1-4 jugadores","Carreras arcade con personajes de Pac-Man."],
+"Pac Man World 3":["Plataformas","1 jugador","Plataformas 3D con Pac-Man."],
+"Pac Man Fever":["Compilado/Fiesta","1-4 jugadores","Minijuegos variados con personajes de Pac-Man."],
+"Okami":["Aventura/Acción","1 jugador","Aventura artística controlando a una diosa lobo."],
+"Neogeo Battle Coliseum":["Lucha","1-2 jugadores","Crossover de lucha con personajes de varias sagas SNK."],
+"Need For Speed Underground":["Carreras","1-2 jugadores","Carreras callejeras nocturnas con tuneo."],
+"Need For Speed Underground 2":["Carreras","1-2 jugadores","Secuela con mundo abierto y más personalización."],
+"Need For Speed Undercover":["Carreras","1-2 jugadores","Carreras infiltrado en una red criminal."],
+"Need For Speed Most Wanted":["Carreras","1-2 jugadores","Picadas y persecuciones policiales en mundo abierto."],
+"Need For Speed Carbon":["Carreras","1-2 jugadores","Carreras urbanas nocturnas con control de territorios."],
+"NBA Street Vol 2":["Deportes/Arcade","1-4 jugadores","Básquet callejero arcade con trucos exagerados."],
+"NBA 2K12":["Deportes","1-2 jugadores","Simulador de básquet con equipos NBA."],
+"Naruto Ultimate Ninja 3":["Lucha","1-2 jugadores","Lucha 3D con personajes de Naruto."],
+"Naruto Shippuden Ultimate Ninja 5":["Lucha","1-2 jugadores","Lucha 3D con roster ampliado de Naruto Shippuden."],
+"Namco Museum 50th Anniversary":["Compilado","1-2 jugadores","Recopilación de clásicos arcade de Namco."],
+"MotoGP":["Carreras/Motos","1-2 jugadores","Simulador oficial de motociclismo de velocidad."],
+"Mortal Kombat Shaolin Monks":["Acción/Lucha","1-2 jugadores","Beat'em up basado en el universo Mortal Kombat."],
+"Mortal Kombat II (Hack)":["Lucha","1-2 jugadores","Versión modificada del clásico Mortal Kombat II."],
+"Mortal Kombat Deception (Premium)":["Lucha","1-2 jugadores","Lucha sangrienta con fatalities y modo aventura."],
+"Mortal Kombat Deadly Alliance":["Lucha","1-2 jugadores","Lucha 3D con nuevo sistema de combate."],
+"Mortal Kombat Armageddon (Premium)":["Lucha","1-2 jugadores","Lucha con todo el roster histórico de la saga."],
+"Mortal Kombat Arcade Edition":["Lucha","1-2 jugadores","Versión arcade clásica de Mortal Kombat."],
+"Micro Machines V4":["Carreras","1-4 jugadores","Carreras de autos miniatura en escenarios cotidianos."],
+"Metal Slug Anthology":["Acción/Plataformas","1-2 jugadores","Recopilación de la saga arcade de disparos Metal Slug."],
+"Metal Gear Solid 3 Subsistence (Disco 1)":["Sigilo/Acción","1 jugador","Espionaje sigiloso en plena Guerra Fría."],
+"Metal Gear Solid 2 Sons Of Liberty":["Sigilo/Acción","1 jugador","Infiltración táctica con Snake y Raiden."],
+"Mega Man X Collection":["Plataformas/Acción","1 jugador","Recopilación de la saga clásica Mega Man X."],
+"Medal Of Honor European Assault":["Disparos","1 jugador","Shooter bélico ambientado en la Segunda Guerra Mundial."],
+"Marvel Vs Capcom 2 (Hack)":["Lucha","1-2 jugadores","Crossover de lucha entre personajes Marvel y Capcom."],
+"Marvel Ultimate Alliance":["Acción/RPG","1-4 jugadores","Equipo de superhéroes Marvel contra villanos."],
+"Marvel Super Hero Squad":["Acción infantil","1-2 jugadores","Versión divertida y simple de los héroes Marvel."],
+"Mario Collection":["Compilado","1-2 jugadores","Recopilación de juegos clásicos de Mario."],
+"Manhunt 2":["Terror/Acción","1 jugador","Sigilo violento y oscuro, contenido para adultos."],
+"Madagascar 2 Escape Africa":["Aventura infantil","1-2 jugadores","Aventura basada en la película Madagascar 2."],
+"Minecraft":["Sandbox/Construcción","1 jugador","Versión adaptada del popular juego de construcción."],
+"Los Sims 2":["Simulación de vida","1 jugador","Simulación de vida y gestión de personajes."],
+"Los Simpson El Videojuego":["Acción/Plataformas","1-2 jugadores","Aventura con toda la familia Simpson."],
+"Los Increíbles 2":["Acción infantil","1 jugador","Aventura de superhéroes basada en la película Pixar."],
+"Lego Star Wars The Video Game":["Acción/Plataformas","1-2 jugadores","Aventura de bloques Lego ambientada en Star Wars."],
+"Lego Indiana Jones":["Acción/Plataformas","1-2 jugadores","Aventura de bloques Lego con Indiana Jones."],
+"Lego Batman":["Acción/Plataformas","1-2 jugadores","Aventura de bloques Lego con Batman y villanos."],
+"KOF Maximum Impact Regulation A":["Lucha","1-2 jugadores","Lucha 3D dentro del universo King of Fighters."],
+"KOF Máximo Impact x3":["Lucha","1-2 jugadores","Versión modificada de KOF Maximum Impact."],
+"KOF 99":["Lucha","1-2 jugadores","Lucha 2D clásica de la saga King of Fighters."],
+"King Of Fighters 99":["Lucha","1-2 jugadores","Lucha 2D por equipos de SNK."],
+"King Of Fighters 98 The Ultimate Match":["Lucha","1-2 jugadores","Edición definitiva del clásico KOF 98."],
+"King Of Fighters 10en1":["Compilado/Lucha","1-2 jugadores","Recopilación de varias entregas de King of Fighters."],
+"King Kong":["Acción/Aventura","1 jugador","Aventura de supervivencia basada en la película King Kong."],
+"Killzone":["Disparos","1 jugador","Shooter bélico de ciencia ficción."],
+"Justice League Heroes":["Acción/RPG","1-2 jugadores","Equipo de superhéroes de DC contra villanos."],
+"Jet Li Cuestión De Honor":["Acción","1 jugador","Combate cuerpo a cuerpo basado en artes marciales."],
+"Jak And Daxter The Precursor Legacy":["Plataformas/Aventura","1 jugador","Aventura de plataformas con Jak y su amigo Daxter."],
+"Ice Age 2 The Meltdown":["Plataformas infantil","1-2 jugadores","Aventura basada en la película La Era de Hielo 2."],
+"Hugo Magic In The Troll Woods":["Plataformas infantil","1 jugador","Plataformas familiar con el personaje Hugo."],
+"Hitman Blood Money":["Sigilo/Acción","1 jugador","Asesinatos sigilosos y planificados como el Agente 47."],
+"Hello Kitty Roller Rescue":["Plataformas infantil","1-2 jugadores","Aventura familiar con Hello Kitty y patines."],
+"Haunting Ground":["Terror","1 jugador","Sobrevivís siendo perseguido en una mansión tenebrosa."],
+"Guitar Hero II":["Música/Ritmo","1-2 jugadores","Tocá guitarra al ritmo de canciones rock con el controlador."],
+"GTA San Andreas Free Fire":["Acción/Mundo abierto","1 jugador","Mod de GTA San Andreas con temática battle royale."],
+"GTA Vice City Stories":["Acción/Mundo abierto","1 jugador","Precuela de Vice City en mundo abierto."],
+"GTA Vice City Remix Alpha":["Acción/Mundo abierto","1 jugador","Mod de Vice City con contenido alternativo."],
+"GTA Vice City (Español Latino)":["Acción/Mundo abierto","1 jugador","Clásico de mundo abierto ambientado en los 80."],
+"GTA VI Vice City":["Acción/Mundo abierto","1 jugador","Mod inspirado en el próximo GTA VI."],
+"GTA VI Mod":["Acción/Mundo abierto","1 jugador","Modificación de GTA con elementos del nuevo GTA VI."],
+"GTA Uruguay Montevideo":["Acción/Mundo abierto","1 jugador","Mod de GTA ambientado en Montevideo."],
+"GTA Santiago X":["Acción/Mundo abierto","1 jugador","Mod de GTA ambientado en Santiago de Chile."],
+"GTA San Andreas":["Acción/Mundo abierto","1 jugador","Clásico de mundo abierto con historia extensa."],
+"GTA San Andreas Mod 2025":["Acción/Mundo abierto","1 jugador","Versión modificada y actualizada de San Andreas."],
+"GTA No Way Home":["Acción/Mundo abierto","1 jugador","Mod de GTA con temática de Spider-Man."],
+"GTA Minecraft SA Edition":["Acción/Mundo abierto","1 jugador","Mod de GTA con estética de Minecraft."],
+"GTA Liberty City Stories":["Acción/Mundo abierto","1 jugador","Precuela de GTA III en Liberty City."],
+"GTA IV Legacy":["Acción/Mundo abierto","1 jugador","Mod inspirado en GTA IV adaptado a PS2."],
+"GTA Vice City Japan":["Acción/Mundo abierto","1 jugador","Mod de Vice City con temática japonesa."],
+"GTA Vice City Japan (2)":["Acción/Mundo abierto","1 jugador","Variante del mod de Vice City japonés."],
+"GTA V Legacy":["Acción/Mundo abierto","1 jugador","Mod inspirado en GTA V adaptado a PS2."],
+"GTA V Legacy (2)":["Acción/Mundo abierto","1 jugador","Otra variante del mod inspirado en GTA V."],
+"GTA San Andreas Chile":["Acción/Mundo abierto","1 jugador","Mod de San Andreas ambientado en Chile."],
+"GTA Resident Evil":["Acción/Mundo abierto","1 jugador","Mod de GTA con temática de zombis."],
+"GTA III Japan":["Acción/Mundo abierto","1 jugador","Mod de GTA III con temática japonesa."],
+"GTA Brasil":["Acción/Mundo abierto","1 jugador","Mod de GTA ambientado en ciudades de Brasil."],
+"Gran Turismo 4 Spec II":["Carreras/Simulación","1-2 jugadores","Simulador de autos realista con cientos de modelos."],
+"Gradius V":["Disparos espaciales","1-2 jugadores","Shooter espacial clásico de naves."],
+"Godzilla Save The Earth":["Lucha","1-2 jugadores","Combates de monstruos gigantes con Godzilla."],
+"God Of War II":["Acción/Aventura","1 jugador","Kratos enfrenta dioses griegos en una épica venganza."],
+"God Of War":["Acción/Aventura","1 jugador","Combate brutal en la mitología griega."],
+"God Of PES 2014":["Deportes/Fútbol","1-4 jugadores","Parche de fútbol basado en PES con plantillas 2014."],
+"God Hand":["Acción/Pelea","1 jugador","Beat'em up cómico con combos extravagantes."],
+"GigaWing Navecitas":["Disparos espaciales","1-2 jugadores","Shooter de naves estilo arcade frenético."],
+"Ghost Recon Advanced Warfighter":["Disparos tácticos","1 jugador","Combate militar táctico futurista en escuadrón."],
+"Galaxy Patch Edition 2025":["Deportes/Fútbol","1-4 jugadores","Parche de fútbol actualizado a la temporada 2025."],
+"Freekstyle":["Deportes/Motos","1-2 jugadores","Acrobacias extremas en motos todoterreno."],
+"Freedom Fighters":["Acción","1 jugador","Resistencia armada en una invasión soviética ficticia."],
+"Formula One 2006":["Carreras","1-2 jugadores","Simulador oficial de Fórmula 1 temporada 2006."],
+"Football Mania":["Deportes/Fútbol","1-4 jugadores","Fútbol arcade simple y divertido."],
+"Flatout 2":["Carreras","1-2 jugadores","Carreras de demolición con choques y físicas exageradas."],
+"Final Fight CD":["Beat'em up","1-2 jugadores","Clásico de pelea callejera por niveles."],
+"Final Fantasy XII":["RPG","1 jugador","RPG extenso con mundo abierto y combate táctico."],
+"Fight Night Round 3":["Deportes/Boxeo","1-2 jugadores","Simulador de boxeo con físicas realistas."],
+"Fight Club":["Lucha","1-2 jugadores","Peleas callejeras basadas en la película Fight Club."],
+"Fifa Street 2":["Deportes/Fútbol arcade","1-4 jugadores","Fútbol callejero con trucos y estilo urbano."],
+"Fifa 14":["Deportes/Fútbol","1-4 jugadores","Simulador de fútbol con equipos y ligas reales."],
+"El Padrino":["Acción/Mundo abierto","1 jugador","Mundo abierto criminal basado en la película El Padrino."],
+"Efootball Pro Evolution Soccer 2020":["Deportes/Fútbol","1-4 jugadores","Simulador de fútbol con plantillas actualizadas a 2020."],
+"Efootball 2025":["Deportes/Fútbol","1-4 jugadores","Simulador de fútbol con plantillas 2025."],
+"Dragon Ball Z Sagas":["Acción/Lucha","1 jugador","Recorré las sagas de Dragon Ball Z en acción."],
+"Dragon Ball Z Infinite World (Ntsc J)":["Lucha","1-2 jugadores","Lucha con todo el roster clásico de Dragon Ball Z."],
+"Dragon Ball Z Budokai Tenkaichi 3":["Lucha","1-2 jugadores","Lucha 3D a gran escala con extenso roster."],
+"Dragon Ball Vs Saint Seiya":["Lucha","1-2 jugadores","Crossover de lucha entre Dragon Ball y Saint Seiya."],
+"Dragon Ball Budokai AF HD":["Lucha","1-2 jugadores","Mod de lucha con personajes de la saga ficticia AF."],
+"Downhill Domination":["Deportes/Bicicletas","1-2 jugadores","Carreras de descenso extremo en bicicleta."],
+"Dora The Explorer Saves Mermaids":["Aventura infantil","1 jugador","Aventura educativa con Dora la Exploradora."],
+"Disney Tarzan Untamed":["Plataformas/Aventura","1 jugador","Aventura en la selva con Tarzán."],
+"Digimon Rumble Arena 2":["Lucha","1-2 jugadores","Lucha entre Digimons de la serie animada."],
+"Devil Kings":["Acción","1-2 jugadores","Combate samurái con guerreros legendarios estilizados."],
+"Devil May Cry 3 Special Edition":["Acción","1 jugador","Combate estiloso contra demonios con Dante."],
+"Def Jam Fight For NY":["Lucha","1-2 jugadores","Pelea callejera con estética hip hop."],
+"DBZ Tenkaichi Beta X Pro":["Lucha","1-2 jugadores","Mod de lucha basado en Budokai Tenkaichi."],
+"DBZ Budokai Latino":["Lucha","1-2 jugadores","Lucha de Dragon Ball Z con doblaje latino."],
+"DBZ BT4 Beta 5":["Lucha","1-2 jugadores","Mod no oficial de la saga Budokai Tenkaichi."],
+"Darkwatch":["Disparos","1 jugador","Shooter con temática western y vampiros."],
+"Crossover Legends Tenkaichi":["Lucha","1-2 jugadores","Mod de lucha crossover entre varios animes."],
+"Crime Life Gang Wars":["Acción/Mundo abierto","1 jugador","Guerra de pandillas en mundo abierto."],
+"Crazy Frog Arcade Racer 2":["Carreras","1-2 jugadores","Carreras arcade con el personaje Crazy Frog."],
+"Crash Twinsanity":["Plataformas","1 jugador","Aventura de plataformas con Crash Bandicoot."],
+"Crash Tag Team Racing":["Carreras","1-4 jugadores","Carreras arcade con personajes de Crash."],
+"Crash Of The Titans":["Plataformas/Acción","1 jugador","Crash controla titanes para resolver niveles."],
+"Crash Nitro Kart (Hack)":["Carreras","1-4 jugadores","Carreras arcade clásicas de Crash Bandicoot."],
+"Crash Mind Over Mutant":["Plataformas/Acción","1 jugador","Aventura controlando mutantes junto a Crash."],
+"Crash Bandicoot The Wrath Of Cortex":["Plataformas","1 jugador","Plataformas clásico de Crash Bandicoot."],
+"Consolas Retro":["Compilado/Emulador","1-2 jugadores","Recopilación de emuladores de consolas clásicas."],
+"Conflict Vietnam":["Disparos tácticos","1-4 jugadores","Combate en escuadrón ambientado en la guerra de Vietnam."],
+"Colosseum Road To Freedom (Uncut)":["Acción","1 jugador","Combates de gladiadores en la antigua Roma."],
+"Colin McRae Rally 2005":["Carreras/Rally","1-2 jugadores","Simulador de rally con física exigente."],
+"Champions Return To Arms":["Acción/RPG","1-4 jugadores","Hack and slash cooperativo de fantasía."],
+"Castlevania Lament Of Innocence":["Acción/Aventura","1 jugador","Caza de monstruos en el castillo de Drácula."],
+"Cars":["Carreras infantil","1-2 jugadores","Carreras basadas en la película Cars de Pixar."],
+"Captain Commando":["Beat'em up","1-4 jugadores","Clásico de pelea callejera arcade de Capcom."],
+"Captain Tsubasa":["Deportes/Fútbol anime","1-2 jugadores","Fútbol estilizado basado en el anime Supercampeones."],
+"Capcom Vs SNK 2":["Lucha","1-2 jugadores","Crossover de lucha entre Capcom y SNK."],
+"Capcom Classics Collection":["Compilado","1-2 jugadores","Recopilación de clásicos arcade de Capcom."],
+"Call Of Duty World At War":["Disparos","1-2 jugadores","Shooter bélico de la Segunda Guerra Mundial."],
+"Call Of Duty 3":["Disparos","1-2 jugadores","Combate bélico en la Segunda Guerra Mundial."],
+"Call Of Duty 2 Big Red One":["Disparos","1-2 jugadores","Shooter siguiendo a la división Big Red One."],
+"Caída Del Halcón Negro":["Disparos tácticos","1-4 jugadores","Combate militar basado en la operación en Somalia."],
+"Cadillacs And Dinosaurs (Port)":["Beat'em up","1-2 jugadores","Clásico arcade de pelea con dinosaurios."],
+"Burnout Dominator":["Carreras","1-2 jugadores","Carreras de alta velocidad con choques destructivos."],
+"Burnout 3 Takedown":["Carreras","1-2 jugadores","Carreras agresivas con derribos a rivales."],
+"Burnout 2 Point Of Impact":["Carreras","1-2 jugadores","Carreras de velocidad extrema con riesgo."],
+"Bully":["Acción/Mundo abierto","1 jugador","Vida escolar y travesuras en mundo abierto."],
+"BOR Collection 46 Juegos":["Compilado/Beat'em up","1-4 jugadores","Recopilación de 46 juegos de pelea callejera."],
+"Bob Esponja Battle For Bikini Bottom":["Plataformas infantil","1 jugador","Aventura de plataformas con Bob Esponja."],
+"Bloody Roar 4":["Lucha","1-2 jugadores","Lucha con personajes que se transforman en bestias."],
+"Bloody Roar 3":["Lucha","1-2 jugadores","Lucha con transformaciones animales."],
+"Black":["Disparos","1 jugador","Shooter cinematográfico con destrucción de escenarios."],
+"Ben 10 Ultimate Alien Cosmic Destruction":["Acción infantil","1 jugador","Combate transformando a Ben en distintos alienígenas."],
+"Ben 10 Protector Of Earth":["Acción infantil","1 jugador","Aventura de acción con los alienígenas de Ben 10."],
+"Ben 10 Alien Force":["Acción infantil","1 jugador","Combate con las transformaciones de Ben 10."],
+"Battlefield 2 Modern Combat":["Disparos","1-2 jugadores","Combate militar moderno en gran escala."],
+"Battle Stadium DON":["Lucha","1-4 jugadores","Crossover de lucha entre Naruto, One Piece y Dragon Ball."],
+"Barbie In The 12 Dancing Princesses":["Aventura infantil","1 jugador","Aventura familiar basada en la historia de Barbie."],
+"Bakugan Battle Brawlers":["Acción/Estrategia","1-2 jugadores","Batallas con las esferas Bakugan."],
+"ATV Offroad Fury 4":["Carreras/Todoterreno","1-2 jugadores","Carreras de cuatriciclos en terrenos extremos."],
+"ATV Offroad Fury 3":["Carreras/Todoterreno","1-2 jugadores","Carreras todoterreno con cuatriciclos."],
+"Area 51":["Disparos","1 jugador","Shooter de terror con temática alienígena."],
+"Arcade Classics Volume 1":["Compilado","1-2 jugadores","Recopilación de juegos arcade clásicos."],
+"Ape Escape Pumped Primed":["Plataformas/Carreras","1-2 jugadores","Mezcla de plataformas y carreras con monos."],
+"Ape Escape 2":["Plataformas","1 jugador","Atrapá monos traviesos en niveles coloridos."],
+"Alvin And The Chipmunks":["Aventura infantil","1-2 jugadores","Aventura familiar con las ardillas Alvin y compañía."],
+"Alone In The Dark The New Nightmare":["Terror/Aventura","1 jugador","Investigación de terror en una isla misteriosa."],
+"Alien Hominid":["Plataformas/Disparos","1-2 jugadores","Disparos en 2D controlando a un alienígena."],
+"62 Juegos S Nintendo Hacks":["Compilado/Emulador","1-2 jugadores","Recopilación de 62 juegos clásicos de Nintendo."],
+"PES Galaxy 2025":["Deportes/Fútbol","1-4 jugadores","Parche de fútbol actualizado a la temporada 2025."],
+"PES Xito Patch 2023":["Deportes/Fútbol","1-4 jugadores","Parche de fútbol actualizado a la temporada 2023."],
+"The King Of Fighters 2000":["Lucha","1-2 jugadores","Lucha 2D por equipos clásica de SNK."]
+};
+
+function recommendGame(){
+  const keys = Object.keys(GAME_META);
+  const pick = keys[Math.floor(Math.random() * keys.length)];
+  const [genre, players, desc] = GAME_META[pick];
+  document.getElementById('prTitle').textContent = pick;
+  document.getElementById('prGenre').textContent = genre;
+  document.getElementById('prPlayers').textContent = players;
+  document.getElementById('prDesc').textContent = desc;
+  document.getElementById('pickerResult').classList.add('show');
 }
 
 filterGames();
