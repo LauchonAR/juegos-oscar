@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Juegos Oscar — Chipeo y Service PS2 | Zona Oeste, Tucumán</title>
+<meta name="description" content="Chipeo, flasheo, carga de juegos y service de PlayStation 2 en zona oeste de San Miguel de Tucumán. Más de 25 años de experiencia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0a0e14;
+    --surface: #11161f;
+    --surface-2: #161d29;
+    --line: #232b38;
+    --text: #e7ebf1;
+    --muted: #8b97a8;
+    --accent: #e8a33d;       /* ambar - calidez, soldadura */
+    --accent-dim: #6b5328;
+    --blue: #4f8dfd;          /* azul PS2 */
+    --blue-dim: #1f3a73;
+    --teal: #2dd4bf;          /* verde-azulado, detalle de placa */
+    --pink: #f5598a;          /* acento extra para variedad de tarjetas */
+    --ok: #4fd17c;
+    --warn: #f0b429;
+    --danger: #f5598a;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Inter', sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    position:relative;
+    overflow-x:hidden;
+    min-height:100vh;
+  }
+  /* glow blobs de fondo, dan vida y color sin romper la estetica oscura */
+  .bg-glows{ position:absolute; inset:0; overflow:hidden; z-index:0; pointer-events:none; }
+  .glow{
+    position:absolute; border-radius:50%;
+    filter:blur(70px);
+    opacity:0.9;
+  }
+  .glow-1{ width:520px; height:520px; top:-180px; left:-120px; background:radial-gradient(circle, rgba(79,141,253,0.55), rgba(79,141,253,0) 70%); }
+  .glow-2{ width:480px; height:480px; top:120px; right:-160px; background:radial-gradient(circle, rgba(232,163,61,0.45), rgba(232,163,61,0) 70%); }
+  .glow-3{ width:420px; height:420px; bottom:0; left:30%; background:radial-gradient(circle, rgba(45,212,191,0.35), rgba(45,212,191,0) 70%); }
+
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background-image: linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px);
+    background-size: 100% 3px;
+    pointer-events:none;
+    z-index:50;
+  }
+  a{color:inherit;}
+  .wrap{max-width:880px; margin:0 auto; padding:0 24px; position:relative; z-index:1;}
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.12em;
+    color:var(--accent);
+    text-transform:uppercase;
+    display:flex; align-items:center; gap:8px;
+  }
+  .eyebrow::before{content:"//"; color:var(--accent-dim);}
+
+  /* HEADER / NAV */
+  header{
+    position:sticky; top:0; z-index:40;
+    background:rgba(10,14,20,0.85);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 24px; max-width:880px; margin:0 auto;
+  }
+  .brand{font-family:var(--mono); font-weight:700; font-size:15px; letter-spacing:0.02em; display:flex; align-items:center; gap:8px;}
+  .brand span{color:var(--accent);}
+  .brand-dot{width:8px; height:8px; border-radius:50%; background:var(--blue); box-shadow:0 0 10px var(--blue);}
+  .nav-cta{
+    font-family:var(--mono); font-size:12px; font-weight:600;
+    background:linear-gradient(135deg, var(--accent), #f5c468);
+    color:#1a1206;
+    padding:9px 14px; border-radius:3px; text-decoration:none;
+    letter-spacing:0.02em;
+  }
+
+  /* HERO — boot screen */
+  .hero{
+    padding:72px 0 56px;
+    border-bottom:1px solid var(--line);
+    position:relative;
+  }
+  .hero-top{display:grid; grid-template-columns:1fr 200px; gap:24px; align-items:start;}
+
+  .term{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:6px;
+    overflow:hidden;
+    box-shadow: 0 0 0 1px rgba(232,163,61,0.04), 0 20px 60px -20px rgba(0,0,0,0.6);
+  }
+  .term-bar{
+    display:flex; align-items:center; gap:6px;
+    padding:10px 14px;
+    background:var(--surface-2);
+    border-bottom:1px solid var(--line);
+    font-family:var(--mono); font-size:11px; color:var(--muted);
+  }
+  .dot{width:9px; height:9px; border-radius:50%; background:#3a4555;}
+  .dot:nth-child(1){background:#f5598a;}
+  .dot:nth-child(2){background:#f0b429;}
+  .dot:nth-child(3){background:#4fd17c;}
+  .term-title{margin-left:6px;}
+  .term-body{
+    padding:24px 22px 28px;
+    font-family:var(--mono);
+    font-size:13.5px;
+    color:#9fb0c3;
+  }
+  .term-line{margin-bottom:6px; opacity:0; animation: appear 0.4s forwards;}
+  .term-line.ok{color:var(--ok);}
+  .term-line.warn{color:var(--accent);}
+  .term-line.danger{color:var(--danger);}
+  .term-line .tag{color:var(--muted);}
+  .l1{animation-delay:0.1s;} .l2{animation-delay:0.4s;} .l3{animation-delay:0.7s;}
+  .l4{animation-delay:1.0s;} .l5{animation-delay:1.3s;} .l6{animation-delay:1.6s;}
+  @keyframes appear{ to{opacity:1;} }
+
+  .console-art{
+    align-self:center; justify-self:center;
+  }
+  .console-art svg{ width:100%; height:auto; filter:drop-shadow(0 10px 30px rgba(79,141,253,0.25)); }
+
+  .hero h1{
+    font-family:var(--mono);
+    font-size:clamp(28px, 5vw, 44px);
+    font-weight:800;
+    line-height:1.15;
+    margin:30px 0 14px;
+    letter-spacing:-0.01em;
+    color:var(--text);
+  }
+  .hero h1 .hl{ color:var(--accent); }
+  .hero h1 .blink{
+    display:inline-block; width:0.55ch; background:var(--accent);
+    animation: blink 1s steps(1) infinite; margin-left:2px;
+  }
+  @keyframes blink{ 50%{opacity:0;} }
+  .hero p.lede{
+    color:var(--muted); font-size:17px; max-width:560px; margin-bottom:30px;
+  }
+  .hero-ctas{display:flex; gap:12px; flex-wrap:wrap;}
+  .btn{
+    font-family:var(--mono); font-size:14px; font-weight:600;
+    padding:13px 22px; border-radius:4px; text-decoration:none;
+    display:inline-flex; align-items:center; gap:8px;
+    border:1px solid var(--line);
+  }
+  .btn-primary{background:linear-gradient(135deg, var(--accent), #f5c468); color:#1a1206; border-color:var(--accent);}
+  .btn-ghost{color:var(--text);}
+  .btn-ghost:hover{border-color:var(--blue); color:var(--blue);}
+
+  section{padding:64px 0; border-bottom:1px solid var(--line); position:relative;}
+  h2{
+    font-family:var(--mono); font-size:13px; font-weight:700;
+    color:var(--text); text-transform:uppercase; letter-spacing:0.08em;
+    margin-bottom:8px;
+  }
+  h2 .num{color:var(--accent); margin-right:8px;}
+  .section-title{
+    font-family:var(--sans); font-size:clamp(22px,3.5vw,30px);
+    font-weight:700; margin-bottom:36px; margin-top:2px;
+    letter-spacing:-0.01em;
+  }
+
+  /* SERVICES */
+  .grid{display:grid; grid-template-columns:repeat(2,1fr); gap:14px;}
+  .card{
+    background:var(--surface); border:1px solid var(--line);
+    border-radius:8px; padding:22px;
+    transition:border-color 0.2s, transform 0.2s;
+    position:relative; overflow:hidden;
+  }
+  .card::before{
+    content:""; position:absolute; top:0; left:0; right:0; height:3px;
+    background:var(--card-color, var(--accent));
+  }
+  .card:hover{border-color:var(--card-color, var(--accent-dim)); transform:translateY(-2px);}
+  .card .icon{
+    width:38px; height:38px; border-radius:8px; margin-bottom:14px;
+    display:flex; align-items:center; justify-content:center;
+    background:var(--card-color, var(--accent));
+    opacity:0.95;
+    color:#0a0e14;
+  }
+  .card .icon svg{width:20px; height:20px;}
+  .card .code{
+    font-family:var(--mono); font-size:11px; color:var(--card-color, var(--accent));
+    margin-bottom:6px; letter-spacing:0.05em;
+  }
+  .card h3{font-size:16px; font-weight:600; margin-bottom:8px;}
+  .card p{color:var(--muted); font-size:14px;}
+
+  /* WHY */
+  .why-list{display:flex; flex-direction:column; gap:0;}
+  .why-row{
+    display:grid; grid-template-columns:90px 1fr; gap:20px;
+    padding:18px 0; border-bottom:1px solid var(--line);
+  }
+  .why-row:last-child{border-bottom:none;}
+  .why-row .stat{
+    font-family:var(--mono); font-weight:800; font-size:26px;
+    color:var(--teal);
+  }
+  .why-row .label{color:var(--muted); font-size:13px;}
+  .why-row .desc h4{font-size:15.5px; font-weight:600; margin-bottom:4px;}
+  .why-row .desc p{color:var(--muted); font-size:14px;}
+
+  /* PROCESS */
+  .steps{display:flex; flex-direction:column; gap:0; position:relative;}
+  .step{
+    display:grid; grid-template-columns:40px 1fr; gap:18px;
+    padding-bottom:32px; position:relative;
+  }
+  .step:last-child{padding-bottom:0;}
+  .step-marker{
+    font-family:var(--mono); font-size:12px; color:#0c1118;
+    background:linear-gradient(135deg, var(--accent), var(--pink));
+    width:28px; height:28px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center; font-weight:700;
+    position:relative; z-index:2;
+  }
+  .step:nth-child(2) .step-marker{background:linear-gradient(135deg, var(--blue), var(--teal));}
+  .step:nth-child(3) .step-marker{background:linear-gradient(135deg, var(--teal), var(--ok));}
+  .step::before{
+    content:""; position:absolute; left:13px; top:28px; bottom:0;
+    width:1px; background:var(--line);
+  }
+  .step:last-child::before{display:none;}
+  .step h4{font-size:16px; font-weight:600; margin-bottom:4px;}
+  .step p{color:var(--muted); font-size:14px;}
+
+  /* CATALOGO */
+  .catalog-bar{
+    display:flex; gap:12px; align-items:center; margin-bottom:24px; flex-wrap:wrap;
+  }
+  .search-box{
+    flex:1; min-width:220px;
+    background:var(--surface); border:1px solid var(--line); border-radius:6px;
+    padding:13px 16px; display:flex; align-items:center; gap:10px;
+  }
+  .search-box svg{width:16px; height:16px; color:var(--muted); flex-shrink:0;}
+  .search-box input{
+    background:none; border:none; outline:none; color:var(--text);
+    font-family:var(--mono); font-size:14px; width:100%;
+  }
+  .search-box input::placeholder{color:var(--muted);}
+  .pdf-btn{
+    font-family:var(--mono); font-size:13px; font-weight:600;
+    background:var(--surface); border:1px solid var(--blue);
+    color:var(--blue); padding:13px 18px; border-radius:6px;
+    text-decoration:none; display:inline-flex; align-items:center; gap:8px;
+    white-space:nowrap;
+  }
+  .pdf-btn:hover{ background:rgba(79,141,253,0.1); }
+  .catalog-count{
+    font-family:var(--mono); font-size:12px; color:var(--muted); margin-bottom:18px;
+  }
+  .catalog-count b{color:var(--teal);}
+  .game-grid{
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:10px;
+    max-height:560px; overflow-y:auto; padding-right:6px;
+  }
+  .game-grid::-webkit-scrollbar{width:8px;}
+  .game-grid::-webkit-scrollbar-track{background:var(--surface);}
+  .game-grid::-webkit-scrollbar-thumb{background:var(--line); border-radius:4px;}
+  .game-card{
+    background:var(--surface); border:1px solid var(--line); border-radius:5px;
+    padding:11px 13px; font-size:13px; color:var(--text);
+    display:flex; align-items:center; gap:8px;
+  }
+  .game-card .gicon{
+    width:6px; height:6px; border-radius:50%; flex-shrink:0;
+    background:var(--accent);
+  }
+  .game-card:nth-child(3n+2) .gicon{background:var(--blue);}
+  .game-card:nth-child(3n+3) .gicon{background:var(--teal);}
+  .no-results{
+    grid-column:1/-1; text-align:center; padding:30px; color:var(--muted);
+    font-family:var(--mono); font-size:13px;
+  }
+  @media (max-width: 700px){
+    .game-grid{grid-template-columns:repeat(2, 1fr);}
+  }
+  @media (max-width: 480px){
+    .game-grid{grid-template-columns:1fr;}
+  }
+
+  /* CONTACT */
+  .contact-box{
+    background:var(--surface); border:1px solid var(--line); border-radius:10px;
+    padding:32px; display:grid; gap:22px;
+    position:relative; overflow:hidden;
+  }
+  .contact-box::after{
+    content:""; position:absolute; inset:0;
+    background:radial-gradient(circle at top right, rgba(79,141,253,0.12), transparent 60%);
+    pointer-events:none;
+  }
+  .contact-row{display:flex; justify-content:space-between; align-items:baseline; gap:16px; flex-wrap:wrap; position:relative;}
+  .contact-row .k{font-family:var(--mono); font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:0.08em;}
+  .contact-row .v{font-size:15px; font-weight:500; text-align:right;}
+  .big-cta{
+    margin-top:6px; text-align:center;
+    background:linear-gradient(135deg, var(--accent), var(--pink));
+    color:#1a1206;
+    font-family:var(--mono); font-weight:700; font-size:15px;
+    padding:16px; border-radius:5px; text-decoration:none; display:block;
+    position:relative;
+  }
+
+  footer{padding:30px 0; text-align:center; position:relative; z-index:1;}
+  footer p{color:var(--muted); font-size:12px; font-family:var(--mono);}
+
+  /* floating whatsapp */
+  .float-wa{
+    position:fixed; bottom:20px; right:20px; z-index:60;
+    background:linear-gradient(135deg, #25D366, #1ebe5b);
+    color:#fff;
+    width:56px; height:56px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 8px 24px rgba(37,211,102,0.45);
+    text-decoration:none;
+    animation: pulse 2.4s infinite;
+  }
+  @keyframes pulse{
+    0%{box-shadow:0 8px 24px rgba(37,211,102,0.45);}
+    50%{box-shadow:0 8px 30px rgba(37,211,102,0.75);}
+    100%{box-shadow:0 8px 24px rgba(37,211,102,0.45);}
+  }
+  .float-wa svg{width:26px; height:26px;}
+
+  @media (max-width: 700px){
+    .hero-top{grid-template-columns:1fr;}
+    .console-art{display:none;}
+  }
+  @media (max-width: 620px){
+    .grid{grid-template-columns:1fr;}
+    .nav-cta{display:none;}
+    .contact-row{flex-direction:column; align-items:flex-start;}
+    .contact-row .v{text-align:left;}
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-glows">
+  <div class="glow glow-1"></div>
+  <div class="glow glow-2"></div>
+  <div class="glow glow-3"></div>
+</div>
+
+<header>
+  <div class="nav">
+    <div class="brand"><span class="brand-dot"></span>JUEGOS<span>_</span>OSCAR</div>
+    <a class="nav-cta" href="https://wa.me/5493812206147?text=Hola%20Oscar%2C%20quiero%20consultar%20por%20el%20chipeo%20de%20mi%20PS2" target="_blank" rel="noopener">WHATSAPP →</a>
+  </div></header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <div class="term">
+        <div class="term-bar">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <span class="term-title">service_mode.log</span>
+        </div>
+        <div class="term-body">
+          <div class="term-line l1"><span class="tag">[BOOT]</span> Iniciando diagnóstico de consola...</div>
+          <div class="term-line danger l2"><span class="tag">[ALERT]</span> Lente láser — Dañado</div>
+          <div class="term-line ok l3"><span class="tag">[OK]</span> Placa madre — sin daños</div>
+          <div class="term-line warn l4"><span class="tag">[SERV]</span> Firmware desactualizado — requiere flasheo USB</div>
+          <div class="term-line ok l5"><span class="tag">[INFO]</span> Técnico asignado: Oscar — 25+ años de experiencia OK</div>
+          <div class="term-line ok l6"><span class="tag">[READY]</span> Listo para recibir tu consola</div>
+        </div>
+      </div>
+
+      <div class="console-art">
+        <svg viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bodyGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#2a3344"/>
+              <stop offset="100%" stop-color="#161d29"/>
+            </linearGradient>
+            <linearGradient id="screenGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#4f8dfd"/>
+              <stop offset="100%" stop-color="#2dd4bf"/>
+            </linearGradient>
+          </defs>
+          <rect x="20" y="20" width="160" height="180" rx="14" fill="url(#bodyGrad)" stroke="#2dd4bf" stroke-opacity="0.3"/>
+          <rect x="38" y="40" width="124" height="70" rx="6" fill="#0a0e14"/>
+          <rect x="48" y="50" width="104" height="50" rx="3" fill="url(#screenGrad)" opacity="0.85"/>
+          <circle cx="100" cy="75" r="14" fill="#0a0e14"/>
+          <circle cx="100" cy="75" r="7" fill="#e8a33d"/>
+          <rect x="48" y="124" width="40" height="8" rx="4" fill="#e8a33d"/>
+          <rect x="48" y="138" width="60" height="8" rx="4" fill="#4f8dfd"/>
+          <rect x="48" y="152" width="30" height="8" rx="4" fill="#f5598a"/>
+          <circle cx="150" cy="170" r="6" fill="#4fd17c"/>
+          <circle cx="150" cy="170" r="6" fill="#4fd17c" opacity="0.5">
+            <animate attributeName="r" values="6;11;6" dur="2s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0.5;0;0.5" dur="2s" repeatCount="indefinite"/>
+          </circle>
+        </svg>
+      </div>
+    </div>
+
+    <h1>Tu <span class="hl">PS2</span> vuelve a arrancar como nueva<span class="blink">_</span></h1>
+    <p class="lede">Flasheo, carga de juegos, venta de accesorios y service de PlayStation 2. Atención personalizada en zona oeste de San Miguel de Tucumán.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="https://wa.me/5493812206147?text=Hola%20Oscar%2C%20quiero%20consultar%20por%20el%20chipeo%20de%20mi%20PS2" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+      <a class="btn btn-ghost" href="#servicios">Ver servicios</a>
+      <a class="btn btn-ghost" href="#catalogo">Ver catálogo de juegos</a>
+    </div>
+  </div>
+</section>
+
+<section id="servicios">
+  <div class="wrap">
+    <h2><span class="num">01</span>SERVICIOS</h2>
+    <div class="section-title">Todo lo que tu consola necesita</div>
+    <div class="grid">
+      <div class="card" style="--card-color:#e8a33d;">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/><rect x="6" y="6" width="12" height="12" rx="2"/></svg></div>
+        <div class="code">CHIP-01</div>
+        <h3>Chipeo de consola</h3>
+        <p>Modificación para jugar juegos desde disco duro o USB, sin restricciones de región.</p>
+      </div>
+      <div class="card" style="--card-color:#4f8dfd;">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h8l-1 8 10-12h-8l1-8Z"/></svg></div>
+        <div class="code">FLASH-02</div>
+        <h3>Flasheo</h3>
+        <p>Actualización y reescritura del flasheo USB para mejorar compatibilidad y estabilidad del sistema.</p>
+      </div>
+      <div class="card" style="--card-color:#2dd4bf;">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 2v4M16 2v4M8 12h8M8 16h5"/></svg></div>
+        <div class="code">LOAD-03</div>
+        <h3>Carga de juegos y venta de pendrives con juegos instalados</h3>
+        <p>Carga de nuestro catálogo de juegos directo a la consola, listo para jugar sin discos.</p>
+      </div>
+      <div class="card" style="--card-color:#f5598a;">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M5 6l1 14a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-14M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></svg></div>
+        <div class="code">CLEAN-04</div>
+        <h3>Limpieza externa completa</h3>
+        <p>Limpieza profunda de componentes para alargar la vida útil de tu PS2.</p>
+      </div>
+      <div class="card" style="--card-color:#4fd17c;">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M6 15V6h11l3 5"/></svg></div>
+        <div class="code">ACC-05</div>
+        <h3>Venta de accesorios</h3>
+        <p>Joysticks, memory cards, cables y otros accesorios compatibles de primera calidad.</p>
+      </div>
+      <div class="card" style="--card-color:#f0b429;">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 3 7v6c0 5 4 8.5 9 9 5-.5 9-4 9-9V7l-9-5Z"/><path d="m9.5 12 2 2 4-4"/></svg></div>
+        <div class="code">FIX-06</div>
+        <h3>Service general</h3>
+        <p>Diagnóstico y reparación de fallas comunes: no reconoce el pendrive, no carga los juegos, no lee el flasheo, se reinicia sola.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="catalogo">
+  <div class="wrap">
+    <h2><span class="num">02</span>CATÁLOGO</h2>
+    <div class="section-title">Más de 300 juegos disponibles</div>
+    <div class="catalog-bar">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="gameSearch" placeholder="Buscar un juego... (ej: GTA, Naruto, FIFA)" oninput="filterGames()">
+      </div>
+      <a class="pdf-btn" href="catalogo-juegos-ps2.pdf" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 19h14"/></svg>
+        Ver/descargar PDF con tapas
+      </a>
+    </div>
+    <div class="catalog-count" id="catalogCount"></div>
+    <div class="game-grid" id="gameGrid"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2><span class="num">03</span>EXPERIENCIA</h2>
+    <div class="section-title">Por qué confiar tu consola acá</div>
+    <div class="why-list">
+      <div class="why-row">
+        <div><div class="stat">25+</div><div class="label">años</div></div>
+        <div class="desc">
+          <h4>Trayectoria en el rubro gamer PS2</h4>
+          <p>Más de dos décadas trabajando con consolas, desde un local propio hasta el service personalizado de hoy.</p>
+        </div>
+      </div>
+      <div class="why-row">
+        <div><div class="stat">PS2</div><div class="label">especialidad</div></div>
+        <div class="desc">
+          <h4>Especialista, no generalista</h4>
+          <p>Me enfoco en PlayStation 2: conozco sus fallas típicas, sus chips y sus soluciones mejor que nadie.</p>
+        </div>
+      </div>
+      <div class="why-row">
+        <div><div class="stat">1×1</div><div class="label">trato directo</div></div>
+        <div class="desc">
+          <h4>Atención personal</h4>
+          <p>Hablás directo conmigo por WhatsApp, sin intermediarios ni esperas eternas.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2><span class="num">04</span>PROCESO</h2>
+    <div class="section-title">Cómo trabajamos</div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-marker">1</div>
+        <div><h4>Me escribís por WhatsApp</h4><p>Contame qué le pasa a tu consola o qué querés hacerle (limpieza, flasheo, carga de juegos, etc).</p></div>
+      </div>
+      <div class="step">
+        <div class="step-marker">2</div>
+        <div><h4>Coordinamos día y horario</h4><p>Atiendo sábados, domingos y feriados de 10 a 18 hs en zona oeste de San Miguel de Tucumán.</p></div>
+      </div>
+      <div class="step">
+        <div class="step-marker">3</div>
+        <div><h4>Te entrego la consola lista</h4><p>Revisada, configurada y probada antes de devolvértela, lista para jugar.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contacto" style="border-bottom:none;">
+  <div class="wrap">
+    <h2><span class="num">05</span>CONTACTO</h2>
+    <div class="section-title">Coordinemos tu consola</div>
+    <div class="contact-box">
+      <div class="contact-row">
+        <span class="k">Zona</span>
+        <span class="v">Zona oeste, San Miguel de Tucumán</span>
+      </div>
+      <div class="contact-row">
+        <span class="k">Atención</span>
+        <span class="v">Sábados, domingos y feriados — 10 a 18 hs</span>
+      </div>
+      <div class="contact-row">
+        <span class="k">WhatsApp</span>
+        <span class="v">+54 9 381 220-6147</span>
+      </div>
+      <a class="big-cta" href="https://wa.me/5493812206147?text=Hola%20Oscar%2C%20quiero%20consultar%20por%20el%20chipeo%20de%20mi%20PS2" target="_blank" rel="noopener">ESCRIBIR AHORA POR WHATSAPP →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>JUEGOS_OSCAR — Service PS2 — San Miguel de Tucumán © 2026</p>
+  </div>
+</footer>
+
+<a class="float-wa" href="https://wa.me/5493812206147?text=Hola%20Oscar%2C%20quiero%20consultar%20por%20el%20chipeo%20de%20mi%20PS2" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.72.45 3.4 1.3 4.88L2 22l5.32-1.39a9.9 9.9 0 0 0 4.72 1.2h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.1h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.17 8.17 0 0 1-1.26-4.37c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.55-3.7 8.22-8.25 8.22zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.17.24-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.04-.38-1.99-1.22-.74-.66-1.23-1.47-1.38-1.72-.14-.24-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.42-.14-.01-.31-.01-.48-.01-.17 0-.43.06-.66.31-.23.24-.86.84-.86 2.05 0 1.21.88 2.38 1 2.54.12.17 1.74 2.66 4.22 3.73.59.25 1.05.4 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.16-.48-.28z"/></svg>
+</a>
+
+<script>
+const GAMES = [
+"World Rally Championship 4","Van Helsing","Urban Chaos Riot Response","Transformers The Game",
+"Top Spin Tennis","Tony Hawk's Underground","Tom Clancy's Splinter Cell Double Agent","The Incredible Hulk",
+"Scooby-Doo! and the Spooky Swamp","Pro Evolution Soccer Management","Pitfall The Lost Expedition","Need for Speed ProStreet",
+"Midnight Club 3 DUB Edition","Mat Hoffman's Pro BMX 2","GTA Free Fire","GTA Argentina",
+"Freestyle Metal X","PES 2026 Infinity","GTA Argentina 140 200","Xito Patch 2026",
+"Emulador Neostation","DBZBT3 Final Con Mods","God Of PES 2011","Dark Cloud 2",
+"Yu Gi Oh GX The Beginning Of Destiny","Yakuza","X Men 2 Wolverines Revenge","WWE Smackdown Vs Raw 2011",
+"WWE Smackdown Vs Raw 2009","Worms 4 Mayhem","Wonder Boy Collection","Winning Eleven 12 Plus",
+"Winning Eleven 7 Liga Argentina","We 11 Season 2006 2007","Virtua Tennis","V Rally 3",
+"Urban Reign","Up (Disney)","Ultimate Spider Man","Ultimate Mortal Kombat Deception",
+"Twisted Metal Head On Extra Twisted","Toy Story 3","Total Overdose","Tomb Raider El Ángel De La Oscuridad",
+"Toca Race Driver 3","TMNT","Timesplitters Futuro Perfecto","The Warriors",
+"The Suffering","The Simpsons Hit & Run (Latino)","The Punisher","The King Of Fighters XI (Jpn)",
+"The King Of Fighters Orochi Collection","The King Of Fighters Neowave","The King Of Fighters 2003 (Europe)","The King Of Fighters 2002 Unlimited Match",
+"Tenchu La Ira Del Cielo","Tenchu Fatal Shadows","Tekken Tag Tournament","Tekken 5",
+"Tekken 4","Taito Legends","Taito Legends 2","Syphon Filter Logan's Shadow",
+"Syphon Filter Dark Mirror","Super Monkey Ball Adventure","Super Mario World","Super Mario 64",
+"Street Fighter III 3rd Strike","Street Fighter Anniversary Collection","Street Fighter Alpha Anthology","Star Wars Battlefront",
+"Star Wars Battlefront II","Spy Vs Spy","Splinter Cell Double Agent","Spider Man Web Of Shadows",
+"Spider Man Friend Or Foe","Spider Man 3","Spider Man 2","Spawn Armageddon",
+"Spartan Total Warrior","Sonic Unleashed","Sonic Riders","Sonic Heroes",
+"Sonic Gems Collection","Socom 3 US Navy Seals","Sniper Elite","SNES (Español)",
+"Silent Hill 3 (Español Latino)","Silent Hill 2","Shrek Super Party","Shadow The Hedgehog",
+"Shadow Of The Colossus","Sega Soccer Slam","Sega Genesis Collection","Sega Classics Collection",
+"Scarface The World Is Yours","Samurai Jack The Shadow Of Aku","Saint Seiya The Hades",
+"Rumble Roses","Rugby 08","Rocky","Rocky Legends",
+"Resident Evil 4","Resident Evil 4 (Español Latino)","Red Dead Revolver","Rayman Raving Rabbids",
+"Ratatouille","PWE Liga Ascenso Argentino 2023","Pro Evolution Soccer 2018","Pro Evolution Soccer 2013",
+"Pro Evolution Soccer 2010","Pro Evolution Soccer 5 Legends 2","Pro Beach Soccer","Prince Of Persia The Sands Of Time",
+"Predator Concrete Jungle","Plants Vs Zombies","Pinball The Williams Collection","PES Galaxy 23",
+"PES Blezz Patch 2025","PES Argentino Junio 2021","PES 2024","PES 2024 Copa De La Liga",
+"PES 2018 Liga Argentina","PES 2015 Ultimate Team","PES 2013 Sst4ever","PES 6 Clausura 2008 Argentino",
+"PES 6 2023","Persona 3 FES","Pac Man World Rally","Pac Man World 3",
+"Pac Man Fever","Okami","Neogeo Battle Coliseum","Need For Speed Underground",
+"Need For Speed Underground 2","Need For Speed Undercover","Need For Speed Most Wanted","Need For Speed Carbon",
+"NBA Street Vol 2","NBA 2K12","Naruto Ultimate Ninja 3","Naruto Shippuden Ultimate Ninja 5",
+"Namco Museum 50th Anniversary","MotoGP","Mortal Kombat Shaolin Monks","Mortal Kombat II (Hack)",
+"Mortal Kombat Deception (Premium)","Mortal Kombat Deadly Alliance","Mortal Kombat Armageddon (Premium)","Mortal Kombat Arcade Edition",
+"Micro Machines V4","Metal Slug Anthology","Metal Gear Solid 3 Subsistence (Disco 1)","Metal Gear Solid 2 Sons Of Liberty",
+"Mega Man X Collection","Medal Of Honor European Assault","Marvel Vs Capcom 2 (Hack)","Marvel Ultimate Alliance",
+"Marvel Super Hero Squad","Mario Collection","Manhunt 2","Madagascar 2 Escape Africa",
+"Minecraft","Los Sims 2","Los Simpson El Videojuego","Los Increíbles 2",
+"Lego Star Wars The Video Game","Lego Indiana Jones","Lego Batman","KOF Maximum Impact Regulation A",
+"KOF Máximo Impact x3","KOF 99","King Of Fighters 99","King Of Fighters 98 The Ultimate Match",
+"King Of Fighters 10en1","King Kong","Killzone","Justice League Heroes",
+"Jet Li Cuestión De Honor","Jak And Daxter The Precursor Legacy","Ice Age 2 The Meltdown","Hugo Magic In The Troll Woods",
+"Hitman Blood Money","Hello Kitty Roller Rescue","Haunting Ground","Guitar Hero II",
+"GTA San Andreas Free Fire","GTA Vice City Stories","GTA Vice City Remix Alpha","GTA Vice City (Español Latino)",
+"GTA VI Vice City","GTA VI Mod","GTA Uruguay Montevideo","GTA Santiago X",
+"GTA San Andreas","GTA San Andreas Mod 2025","GTA No Way Home","GTA Minecraft SA Edition",
+"GTA Liberty City Stories","GTA IV Legacy","GTA Vice City Japan","GTA Vice City Japan (2)",
+"GTA V Legacy","GTA V Legacy (2)","GTA San Andreas Chile","GTA Resident Evil",
+"GTA III Japan","GTA Brasil","Gran Turismo 4 Spec II","Gradius V",
+"Godzilla Save The Earth","God Of War II","God Of War","God Of PES 2014",
+"God Hand","GigaWing Navecitas","Ghost Recon Advanced Warfighter","Galaxy Patch Edition 2025",
+"Freekstyle","Freedom Fighters","Formula One 2006","Football Mania",
+"Flatout 2","Final Fight CD","Final Fantasy XII","Fight Night Round 3",
+"Fight Club","Fifa Street 2","Fifa 14","El Padrino",
+"Efootball Pro Evolution Soccer 2020","Efootball 2025","Dragon Ball Z Sagas","Dragon Ball Z Infinite World (Ntsc J)",
+"Dragon Ball Z Budokai Tenkaichi 3","Dragon Ball Vs Saint Seiya","Dragon Ball Budokai AF HD","Downhill Domination",
+"Dora The Explorer Saves Mermaids","Disney Tarzan Untamed","Digimon Rumble Arena 2","Devil Kings",
+"Devil May Cry 3 Special Edition","Def Jam Fight For NY","DBZ Tenkaichi Beta X Pro","DBZ Budokai Latino",
+"DBZ BT4 Beta 5","Darkwatch","Crossover Legends Tenkaichi","Crime Life Gang Wars",
+"Crazy Frog Arcade Racer 2","Crash Twinsanity","Crash Tag Team Racing","Crash Of The Titans",
+"Crash Nitro Kart (Hack)","Crash Mind Over Mutant","Crash Bandicoot The Wrath Of Cortex","Consolas Retro",
+"Conflict Vietnam","Colosseum Road To Freedom (Uncut)","Colin McRae Rally 2005","Champions Return To Arms",
+"Castlevania Lament Of Innocence","Cars","Captain Commando","Captain Tsubasa",
+"Capcom Vs SNK 2","Capcom Classics Collection","Call Of Duty World At War",
+"Call Of Duty 3","Call Of Duty 2 Big Red One","Caída Del Halcón Negro","Cadillacs And Dinosaurs (Port)",
+"Burnout Dominator","Burnout 3 Takedown","Burnout 2 Point Of Impact","Bully",
+"BOR Collection 46 Juegos","Bob Esponja Battle For Bikini Bottom","Bloody Roar 4","Bloody Roar 3",
+"Black","Ben 10 Ultimate Alien Cosmic Destruction","Ben 10 Protector Of Earth","Ben 10 Alien Force",
+"Battlefield 2 Modern Combat","Battle Stadium DON","Barbie In The 12 Dancing Princesses","Bakugan Battle Brawlers",
+"ATV Offroad Fury 4","ATV Offroad Fury 3","Area 51","Arcade Classics Volume 1",
+"Ape Escape Pumped Primed","Ape Escape 2","Alvin And The Chipmunks","Alone In The Dark The New Nightmare",
+"Alien Hominid","62 Juegos S Nintendo Hacks","PES Galaxy 2025","PES Xito Patch 2023",
+"The King Of Fighters 2000"
+];
+
+const grid = document.getElementById('gameGrid');
+const countEl = document.getElementById('catalogCount');
+const totalGames = GAMES.length;
+
+function renderGames(list){
+  grid.innerHTML = '';
+  if(list.length === 0){
+    grid.innerHTML = '<div class="no-results">No encontramos ese juego en el catálogo. ¡Preguntame por WhatsApp, puede que lo tenga igual!</div>';
+    return;
+  }
+  list.forEach(name => {
+    const card = document.createElement('div');
+    card.className = 'game-card';
+    card.innerHTML = '<span class="gicon"></span><span>' + name + '</span>';
+    grid.appendChild(card);
+  });
+}
+
+function filterGames(){
+  const q = document.getElementById('gameSearch').value.trim().toLowerCase();
+  const filtered = q === '' ? GAMES : GAMES.filter(g => g.toLowerCase().includes(q));
+  countEl.innerHTML = q === ''
+    ? 'Mostrando <b>' + totalGames + '</b> juegos disponibles'
+    : 'Encontrados <b>' + filtered.length + '</b> de ' + totalGames + ' juegos';
+  renderGames(filtered);
+}
+
+filterGames();
+</script>
+
+</body>
+</html>
